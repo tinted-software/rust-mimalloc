@@ -1,0 +1,23 @@
+[package]
+name = "rust-mimalloc"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Mimalloc rewritten in Rust"
+
+[features]
+default = ["std"]
+# Links `std` for its thread local. Turn off for `no_std` targets, which then need a nightly
+# toolchain, for their thread local is the unstable `#[thread_local]` attribute.
+std = []
+# Extra checks on every block, and more of the allocator's invariants.
+debug = []
+# Layouts that make a mistake in the allocator's own records crash sooner.
+hardened = []
+# The `MIMALLOC_*` variables are ignored: a program set the options already.
+locked-environment = []
+# Needs a nightly toolchain with the address sanitizer.
+asan = []
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2.191", default-features = false }
